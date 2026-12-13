@@ -55,11 +55,21 @@ public class MixinClientConnection {
     private void phantom$send(Packet<?> packet, ChannelFutureListener callbacks, boolean flush, CallbackInfo ci) {
         if (side != NetworkSide.CLIENTBOUND) return;
         try {
-            if (Util.EVENT_BUS.post(new PacketEvent.Send(packet))) {
+            if (!PacketEvent.isSilent() && Util.EVENT_BUS.post(new PacketEvent.Send(packet))) {
                 ci.cancel();
                 return;
             }
             if (packet instanceof ClickSlotC2SPacket) InventoryUtil.recordClickPacket();
+        } catch (Exception ignored) {
+        }
+    }
+
+    // only reached when the packet was not cancelled at HEAD
+    @Inject(method = "sendImmediately", at = @At("RETURN"))
+    private void phantom$sent(Packet<?> packet, ChannelFutureListener callbacks, boolean flush, CallbackInfo ci) {
+        if (side != NetworkSide.CLIENTBOUND) return;
+        try {
+            Util.EVENT_BUS.post(new PacketEvent.Sent(packet));
         } catch (Exception ignored) {
         }
     }

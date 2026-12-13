@@ -119,6 +119,10 @@ public class ModuleManager {
         register(new AntiPhaseModule());
         register(new LogoutTrapModule());
         register(new com.phantom.modules.impl.player.AntiCrystalModule());
+        // Christmas Gift (crabs3 & victor): needs ViaFabricPlus set to 1.20.5
+        register(new com.phantom.addon.christmasgift.modules.TridentFly());
+        register(new com.phantom.addon.christmasgift.modules.Disabler());
+        register(new com.phantom.addon.christmasgift.modules.MaceKill());
         register(new AutoLogModule());
         // needed by the combat modules
         register(new FakeFlyModule());

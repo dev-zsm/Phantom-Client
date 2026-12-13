@@ -93,6 +93,7 @@ public class Phantom implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
         com.phantom.util.PhaseGuard.init();
+        com.phantom.addon.christmasgift.ChristmasGiftAddon.init();
         com.phantom.dev.DevVisualsTest.register();
         com.phantom.dev.DevPhaseTest.register(); // dev-only checks (runClient -PmixinAudit / -PvisualTest)
 

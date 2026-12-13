@@ -51,7 +51,17 @@
     "render.MixinVisualsLivingEntityRenderer",
     "render.MixinVisualsWorldRenderer",
     "render.MixinWorldRenderer",
-    "render.SimpleOptionAccessor"
+    "render.SimpleOptionAccessor",
+    "christmasgift.ClientInputAccessor",
+    "christmasgift.ClientLevelAccessor",
+    "christmasgift.ConnectionMixin",
+    "christmasgift.EntityRotationAccessor",
+    "christmasgift.LivingEntityMixin",
+    "christmasgift.LocalPlayerMixin",
+    "christmasgift.MixinChristmasTimer",
+    "christmasgift.MultiPlayerGameModeInvoker",
+    "christmasgift.MultiPlayerGameModeMixin",
+    "christmasgift.PacketProcessorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

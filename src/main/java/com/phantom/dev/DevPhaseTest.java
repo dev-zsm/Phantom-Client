@@ -143,18 +143,35 @@ public final class DevPhaseTest {
             sentPosWalk = 0;
             sentLookStill = 0;
             setAntiRubberband(!modules(name).contains("NoGuard"));
-            for (String module : modules(name)) if (!module.equals("NoGuard")) setModule(module, true);
-            setModule("Phase", true);
+            if (modules(name).contains("Open")) {
+                // Christmas Gift modules: open ground (Disabler wants free space to the east) and their items
+                cmd(mc, "tp @s 20.5 -60 0.5 0 0");
+                cmd(mc, "clear @s");
+                cmd(mc, "item replace entity @s hotbar.0 with shield");
+                cmd(mc, "item replace entity @s hotbar.1 with trident[enchantments={\"riptide\":3}]");
+                cmd(mc, "item replace entity @s hotbar.2 with water_bucket");
+                cmd(mc, "item replace entity @s hotbar.3 with cobblestone 64");
+                cmd(mc, "item replace entity @s hotbar.4 with mace");
+                cmd(mc, "item replace entity @s armor.chest with elytra");
+            }
+            for (String module : modules(name)) if (!module.equals("NoGuard") && !module.equals("Open")) setModule(module, true);
+            if (!modules(name).contains("Open")) setModule("Phase", true);
         }
         if (windowTick > 40 && phased(mc)) phasedTicks++;
         if (windowTick == 120) mc.options.forwardKey.setPressed(true);
         if (windowTick == 150) mc.options.forwardKey.setPressed(false);
+        if (windowTick % 20 == 0 && windowTick > 20) {
+            for (String module : modules(name)) {
+                Phantom.MODULE_MANAGER.getModules().stream().filter(m -> m.getName().equalsIgnoreCase(module) && m.isEnabled()).findFirst()
+                        .ifPresent(m -> Phantom.LOGGER.info("[PhaseTest] {} t={} status={}", m.getName(), windowTick, m.getDisplayInfo()));
+            }
+        }
         if (windowTick % 40 == 0) {
             Phantom.LOGGER.info("[PhaseTest] {} t={} pos=({}, {}, {}) phased={}", name, windowTick,
                     String.format("%.3f", mc.player.getX()), String.format("%.3f", mc.player.getY()), String.format("%.3f", mc.player.getZ()), phased(mc));
         }
         if (windowTick >= WINDOW) {
-            for (String module : modules(name)) if (!module.equals("NoGuard")) setModule(module, false);
+            for (String module : modules(name)) if (!module.equals("NoGuard") && !module.equals("Open")) setModule(module, false);
             setModule("Phase", false);
             String line = String.format("%s: setbacks still=%d walk=%d, phased %d/%d ticks, sent while still: %d position / %d look-only, position while walking: %d",
                     name, setbacksStill, setbacksWalk, phasedTicks, WINDOW - 40, sentPosStill, sentLookStill, sentPosWalk);
