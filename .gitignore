@@ -1,0 +1,13 @@
+# gradle
+.gradle/
+build/
+out/
+# ide
+.idea/
+*.iml
+.vscode/
+# loom
+run/
+remappedSrc/
+# os
+.DS_Store

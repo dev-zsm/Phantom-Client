@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "phantom",
+	"version": "${version}",
+	"name": "Phantom-v${version}",
+	"description": "Phantom, a Minecraft client.",
+	"authors": [
+		"You"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.phantom.Phantom"
+		]
+	},
+	"mixins": [
+		"phantom.mixins.json"
+	],
+	"accessWidener": "phantom.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

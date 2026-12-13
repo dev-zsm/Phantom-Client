@@ -1,0 +1,13 @@
+accessWidener	v2	named
+accessible	field	net/minecraft/client/MinecraftClient	itemUseCooldown	I
+accessible	field	net/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket	entityId	I
+accessible	method	net/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket$InteractTypeHandler	getType	()Lnet/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket$InteractType;
+accessible	class	net/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket$InteractType
+accessible	field	net/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket	type	Lnet/minecraft/network/packet/c2s/play/PlayerInteractEntityC2SPacket$InteractTypeHandler;
+accessible	method	net/minecraft/client/network/ClientPlayerInteractionManager	syncSelectedSlot	()V
+accessible	field	net/minecraft/client/input/Input	movementVector	Lnet/minecraft/util/math/Vec2f;
+accessible	class	net/minecraft/client/render/RenderSetup$TextureSpec
+accessible	field	com/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription	name	Ljava/lang/String;
+accessible	field	com/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription	type	Lnet/minecraft/client/gl/UniformType;
+accessible	field	com/mojang/blaze3d/pipeline/RenderPipeline$UniformDescription	textureFormat	Lcom/mojang/blaze3d/textures/TextureFormat;
+accessible	class	net/minecraft/client/particle/FireworksSparkParticle$Explosion
